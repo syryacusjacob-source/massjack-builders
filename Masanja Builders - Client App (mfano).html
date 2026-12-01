@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masanja Builders International</title>
+<link href="https://fonts.googleapis.com/css2?family=Leckerli+One&display=swap" rel="stylesheet">
+<style>
+:root{--or:#F26A1B;--ch:#26282B;--bg:#fff;--card:#F5F5F4;--tx:#26282B;--mu:#6b6f74;--ln:#e4e4e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17181a;--card:#222426;--tx:#f2f2f0;--mu:#a0a4a8;--ln:#33363a}}
+:root[data-theme=dark]{--bg:#17181a;--card:#222426;--tx:#f2f2f0;--mu:#a0a4a8;--ln:#33363a}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Google Sans Flex","Google Sans",system-ui,sans-serif;max-width:480px;margin:auto;position:relative;overflow:hidden}
+.brand{font-family:"Leckerli One",cursive}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#splash{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:50;transition:opacity .5s}
+#splash svg .p{transform-origin:center;animation:pop .7s ease-out both}#splash svg .p:nth-child(2){animation-delay:.15s}#splash svg .p:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:translateY(24px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+#splash h1{margin:0;font-size:30px;color:var(--or);font-weight:400;animation:pop .8s .5s both}
+#app{display:none;height:100%;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:12px 16px 4px}
+header .brand{color:var(--or);font-size:20px;flex:1}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;position:relative}
+.dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--or);display:none}
+svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;overflow:auto;padding:8px 16px 90px}
+.search{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:999px;padding:4px 6px 4px 16px;margin:6px 0 12px}
+.search input{flex:1;border:0;background:none;color:inherit;font:inherit;padding:10px 0;outline:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.chip{padding:8px 16px;border-radius:999px;background:var(--card);white-space:nowrap;font-size:14px}
+.chip.on{background:var(--ch);color:#fff}
+.item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:28px;background:var(--card);margin-bottom:12px}
+.thumb{width:76px;height:76px;border-radius:50%;background:var(--ch);display:grid;place-items:center;color:var(--or);flex:none}
+.item h3{margin:0 0 2px;font-size:16px}.item p{margin:0;color:var(--mu);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.price{font-weight:700}.rate{color:var(--or);font-size:13px;font-weight:600}
+.btn{background:var(--or);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px}
+.btn.big{width:100%;padding:14px;font-size:16px}.btn[disabled]{opacity:.6}
+.btn.alt{background:var(--ch);color:#fff}
+nav{position:absolute;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mu);padding:4px}
+nav button.on{color:var(--or)}
+.fab{position:absolute;right:16px;bottom:84px;background:var(--ch);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;display:flex;gap:8px;align-items:center;z-index:5}
+.scrim{position:absolute;inset:0;background:rgba(20,20,20,.55);display:none;align-items:flex-end;z-index:20}
+.sheet{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:28px 28px 0 0;padding:20px 18px 24px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{margin:0 0 4px;font-size:20px}.sheet .sub{color:var(--mu);font-size:14px;margin:0 0 14px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+label.t{font-size:13px;color:var(--mu);display:block;margin:10px 0 6px}
+select,textarea{width:100%;padding:12px 14px;border-radius:20px;border:1px solid var(--ln);background:var(--card);color:inherit;font:inherit}
+.qty{display:flex;align-items:center;gap:14px}.qty button{width:38px;height:38px;border-radius:50%;background:var(--card);font-size:20px}
+.ex{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:14px 0}
+.bubble{padding:10px 14px;border-radius:20px;margin:6px 0;max-width:82%;font-size:14px}
+.me{background:var(--or);color:#fff;margin-left:auto}.them{background:var(--card)}
+.empty{color:var(--mu);text-align:center;padding:40px 10px}
+.ok{text-align:center;padding:10px 0}.ok .thumb{margin:0 auto 12px;width:84px;height:84px;background:var(--or);color:#fff}
+.set{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--ln)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="splash">
+<svg width="110" height="110" viewBox="0 0 110 110"><g stroke="none"><rect class="p" x="10" y="64" width="42" height="26" rx="8" fill="#F26A1B"/><rect class="p" x="58" y="64" width="42" height="26" rx="8" fill="#26282B"/><rect class="p" x="30" y="30" width="50" height="26" rx="8" fill="#F26A1B"/></g></svg>
+<h1 class="brand">Masanja Builders</h1></div>
+
+<div id="app">
+<header><span class="brand">Masanja Builders</span>
+<button class="ic" id="bTrend" aria-label="Maarufu"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></button>
+<button class="ic" id="bNotif" aria-label="Arifa"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg><span class="dot" id="dot"></span></button></header>
+<main id="view"></main>
+<button class="fab" id="bAsk"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Uliza</button>
+<nav id="nav"></nav>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<script>
+const REG={"Dar es Salaam":{"Ilala":["Kariakoo","Buguruni","Segerea"],"Kinondoni":["Mwananyamala","Kawe","Msasani"],"Temeke":["Chang'ombe","Mbagala","Kurasini"]},"Arusha":{"Arusha Mjini":["Kaloleni","Sekei"],"Meru":["Usa River","Nkoaranga"]},"Mwanza":{"Nyamagana":["Mirongo","Butimba"],"Ilemela":["Buswelu","Kirumba"]}};
+const ITEMS=[
+{id:1,n:"Saruji Twiga 50kg",c:"Saruji",p:18500,r:4.9,o:340,d:"Mfuko mmoja wa saruji ya ujenzi wa kila aina.",ex:[["Usafirishaji hadi ndani",2000],["Kuteremsha mizigo",1500]]},
+{id:2,n:"Mabati Gauge 28",c:"Mabati",p:32000,r:4.8,o:210,d:"Bati la rangi, urefu wa futi 10.",ex:[["Kukata kwa kipimo",1000],["Misumari ya bati (pakiti)",3000]]},
+{id:3,n:"Nondo 12mm",c:"Nondo",p:24000,r:4.7,o:180,d:"Nondo imara kwa nguzo na msingi, urefu wa mita 12.",ex:[["Kukata kwa kipimo",1500]]},
+{id:4,n:"Tofali za Saruji 6 inch",c:"Matofali",p:1400,r:4.5,o:520,d:"Tofali moja la saruji la inchi sita.",ex:[["Kuteremsha mizigo",1500]]},
+{id:5,n:"Rangi ya Ukuta 20L",c:"Rangi",p:78000,r:4.4,o:95,d:"Rangi ya maji ya ndani na nje.",ex:[["Brashi na roller",9000]]},
+{id:6,n:"Mchanga Lori 1",c:"Mchanga",p:150000,r:4.2,o:60,d:"Mchanga safi wa ujenzi, tani saba.",ex:[]}];
+const FEE=1000;let S={reg:null,dis:null,tab:"home",cat:"Zote",q:"",orders:[],notes:[],chat:[{m:0,t:"Karibu Masanja Builders. Tuambie unahitaji nini."}],trend:false};
+const $=s=>document.querySelector(s),fmt=n=>"TSh "+n.toLocaleString("en-US");
+const IC={home:"M3 11l9-8 9 8v10H3z",ord:"M6 2h12v20l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",msg:"M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z",set:"M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 00-1.7-1L14.5 3h-5l-.4 3.1a7 7 0 00-1.7 1l-2.3-1-2 3.4 2 1.5a7 7 0 000 2l-2 1.5 2 3.4 2.3-1a7 7 0 001.7 1l.4 3.1h5l.4-3.1a7 7 0 001.7-1l2.3 1 2-3.4-2-1.5c.1-.3.1-.7.1-1z"};
+const ico=(d,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const BOX='<svg width="34" height="34" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>';
+function open(h){$("#sheet").innerHTML=h;$("#scrim").style.display="flex"}function close(){$("#scrim").style.display="none"}
+$("#scrim").onclick=e=>{if(e.target.id==="scrim"&&S.reg)close()};
+function nav(){const T=[["home","Nyumbani"],["trend","Maarufu"],["ord","Oda"],["msg","Ujumbe"],["set","Mipangilio"]];
+$("#nav").innerHTML=T.map(([k,l])=>`<button class="${S.tab===k?"on":""}" data-t="${k}">${ico(IC[k]||IC.home.replace(/.*/,"M3 17l6-6 4 4 8-8M15 7h6v6"))}${l}</button>`).join("");
+$("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;S.trend=S.tab==="trend";render()})}
+function card(i){return `<div class="item"><div class="thumb">${BOX}</div><div style="flex:1"><h3>${i.n}</h3><p>${i.d}</p><div class="row"><span><span class="price">${fmt(i.p)}</span> <span class="rate">${i.r.toFixed(1)}</span></span><button class="btn" data-o="${i.id}">Weka oda</button></div></div></div>`}
+function render(){nav();const v=$("#view");
+if(S.tab==="home"||S.tab==="trend"){let L=[...ITEMS];const t=S.tab==="trend";
+L.sort((a,b)=>t?b.o-a.o:b.r-a.r);
+if(!t){if(S.cat!=="Zote")L=L.filter(i=>i.c===S.cat);if(S.q){const w=S.q.toLowerCase().split(/\s+/);L=L.filter(i=>w.some(x=>(i.n+i.c+i.d).toLowerCase().includes(x)))}}
+const cats=["Zote",...new Set(ITEMS.map(i=>i.c))];
+v.innerHTML=(t?`<h2 style="margin:8px 0 12px">Zinazoagizwa zaidi</h2>`:`<div class="search"><input id="q" placeholder="Tafuta vifaa vya ujenzi" value="${S.q}"><button class="ic" id="mic" aria-label="Sema"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3"/></svg></button></div><div class="chips">${cats.map(c=>`<button class="chip ${S.cat===c?"on":""}" data-c="${c}">${c}</button>`).join("")}</div>`)+(L.length?L.map(card).join(""):`<div class="empty">Hakuna kilichopatikana. Jaribu neno lingine.</div>`);
+v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>order(+b.dataset.o));
+v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;render()});
+const q=$("#q");if(q){q.oninput=e=>{S.q=e.target.value;clearTimeout(window._t);window._t=setTimeout(()=>{render();$("#q").focus();$("#q").setSelectionRange(S.q.length,S.q.length)},250)};$("#mic").onclick=voice}}
+else if(S.tab==="ord"){v.innerHTML=`<h2 style="margin:8px 0 12px">Oda zako</h2>`+(S.orders.length?S.orders.map((o,k)=>`<div class="item" style="display:block"><b>${o.n} x${o.q}</b><div class="row"><span style="color:var(--mu);font-size:13px">${o.how}, ${o.ward}</span><span class="rate">${o.st}</span></div><div class="row"><span class="price">${fmt(o.t)}</span>${o.st==="Imefika"?`<button class="btn alt" data-r="${k}">${o.rate?"Ukadiriaji: "+o.rate+"/5":"Kadiria"}</button>`:`<button class="btn alt" data-d="${k}">Onyesha imefika</button>`}</div></div>`).join(""):`<div class="empty">Bado hujaweka oda. Anza kwenye Nyumbani.</div>`);
+v.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const o=S.orders[b.dataset.d];o.st="Imefika";S.notes.unshift("Asante kwa kuagiza "+o.n+". Karibu tena.");$("#dot").style.display="block";render()});
+v.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const o=S.orders[b.dataset.r];o.rate=Math.min(5,(o.rate||0)+1);render()})}
+else if(S.tab==="msg"){v.innerHTML=`<h2 style="margin:8px 0 12px">Ujumbe</h2><div id="ch">${S.chat.map(c=>`<div class="bubble ${c.m?"me":"them"}">${c.t}</div>`).join("")}</div><div class="search"><input id="mi" placeholder="Andika ujumbe"><button class="btn" id="ms">Tuma</button></div>`;
+$("#ms").onclick=()=>{const t=$("#mi").value.trim();if(!t)return;S.chat.push({m:1,t});S.chat.push({m:0,t:"Tumepokea. Tutakujibu hivi punde."});render()}}
+else{v.innerHTML=`<h2 style="margin:8px 0 4px">Mipangilio</h2><div class="set"><span>Eneo</span><span style="color:var(--mu)">${S.dis}, ${S.reg}</span></div><div class="set"><span>Hali ya giza</span><button class="btn alt" id="th">Badilisha</button></div><div class="set"><span>Sera ya Faragha</span><span style="color:var(--mu);font-size:13px">Tunatumia taarifa zako kuchakata oda tu.</span></div><div class="set"><span>Masharti ya Matumizi</span><button class="btn alt">Soma zaidi</button></div><div style="margin-top:20px"><button class="btn big alt" id="lo">Toka</button></div>`;
+$("#th").onclick=()=>{const r=document.documentElement;r.dataset.theme=(r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches))?"light":"dark"};
+$("#lo").onclick=()=>{S.reg=null;S.dis=null;onboard()}}}
+function voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){open(`<h2>Sauti haipatikani</h2><p class="sub">Kifaa hiki hakiwezi kusikiliza sauti. Andika neno la kutafuta.</p><button class="btn big" onclick="close()">Sawa</button>`);return}
+const r=new R();r.lang="sw-TZ";r.onresult=e=>{S.q=e.results[0][0].transcript;render()};r.start()}
+function order(id){const i=ITEMS.find(x=>x.id===id);let st={how:"Diletewe",q:1,ex:new Set(),ward:""};
+const wards=REG[S.reg][S.dis];
+const draw=()=>{const exT=[...st.ex].reduce((a,k)=>a+i.ex[k][1],0),tot=(i.p+exT)*1*st.q+(st.how==="Diletewe"?FEE:0);
+open(`<h2>${i.n}</h2><p class="sub">${fmt(i.p)} kwa kimoja</p>
+<div class="opts"><button class="chip ${st.how==="Diletewe"?"on":""}" data-h="Diletewe">Diletewe</button><button class="chip ${st.how==="Nafuata mwenyewe"?"on":""}" data-h="Nafuata mwenyewe">Nafuata mwenyewe</button></div>
+<label class="t">Idadi</label><div class="qty"><button id="mn">-</button><b>${st.q}</b><button id="pl">+</button></div>
+<label class="t">Kata (${S.dis})</label><select id="wd"><option value="">Chagua kata</option>${wards.map(w=>`<option ${st.ward===w?"selected":""}>${w}</option>`).join("")}</select>
+${i.ex.length?`<label class="t">Ongeza huduma au vitu</label>`+i.ex.map((e,k)=>`<div class="ex"><span>${e[0]}</span><button class="chip ${st.ex.has(k)?"on":""}" data-e="${k}">${fmt(e[1])}</button></div>`).join(""):""}
+<label class="t">Nisivyovihitaji</label><textarea id="nx" rows="2" placeholder="Mfano: usinipelekee misumari"></textarea>
+<div class="tot"><span>Jumla</span><span>${fmt(tot)}</span></div>
+<button class="btn big" id="pay" ${st.ward?"":"disabled"}>${st.ward?"Lipa sasa":"Chagua kata ili kuendelea"}</button>`);
+document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{st.how=b.dataset.h;draw()});
+$("#mn").onclick=()=>{st.q=Math.max(1,st.q-1);draw()};$("#pl").onclick=()=>{st.q++;draw()};
+$("#wd").onchange=e=>{st.ward=e.target.value;draw()};
+document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const k=+b.dataset.e;st.ex.has(k)?st.ex.delete(k):st.ex.add(k);draw()});
+$("#pay").onclick=()=>{const b=$("#pay");b.disabled=true;b.textContent="Inalipa...";setTimeout(()=>{S.orders.unshift({n:i.n,q:st.q,how:st.how,ward:st.ward,t:tot,st:"Inaendelea"});S.notes.unshift("Oda yako ya "+i.n+" imepokelewa.");$("#dot").style.display="block";
+open(`<div class="ok"><div class="thumb"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h2>Oda yako imepokelewa</h2><p class="sub">Tutakujulisha mara itakapokuwa njiani.</p><button class="btn big" id="go">Tazama oda</button></div>`);
+$("#go").onclick=()=>{close();S.tab="ord";render()}},1400)}};
+draw()}
+$("#bNotif").onclick=()=>{$("#dot").style.display="none";open(`<h2>Arifa</h2>`+(S.notes.length?S.notes.map(n=>`<div class="ex">${n}</div>`).join(""):`<p class="sub">Hakuna arifa mpya.</p>`))};
+$("#bTrend").onclick=()=>{S.tab="trend";render()};
+$("#bAsk").onclick=()=>{open(`<h2>Uliza</h2><p class="sub">Andika bajeti yako, nitakupendekezea vifaa.</p><input id="bg" type="number" placeholder="Bajeti (TSh)" style="width:100%;padding:12px 14px;border-radius:20px;border:1px solid var(--ln);background:var(--card);color:inherit;font:inherit;margin-bottom:12px"><button class="btn big" id="sg">Pendekeza</button><div id="sr" style="margin-top:14px"></div>`);
+$("#sg").onclick=()=>{let b=+$("#bg").value;if(!b){$("#sr").innerHTML=`<p class="sub">Weka kiasi cha pesa kwanza.</p>`;return}
+const pick=[];for(const i of [...ITEMS].sort((x,y)=>y.r-x.r)){if(b>=i.p){pick.push(i);b-=i.p}}
+$("#sr").innerHTML=pick.length?pick.map(i=>`<div class="ex"><span>${i.n}</span><b>${fmt(i.p)}</b></div>`).join("")+`<p class="sub">Baki: ${fmt(b)}. Unaweza kuongeza huduma ya kuteremsha mizigo.</p>`:`<p class="sub">Bajeti hii haitoshi kwa kifaa chochote. Ongeza kiasi.</p>`}};
+function onboard(){let r="";const pickR=()=>open(`<h2>Karibu</h2><p class="sub">Chagua mkoa wako.</p><div class="opts">${Object.keys(REG).map(k=>`<button class="chip" data-r="${k}">${k}</button>`).join("")}</div>`);
+pickR();document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{r=b.dataset.r;open(`<h2>${r}</h2><p class="sub">Chagua wilaya yako.</p><div class="opts">${Object.keys(REG[r]).map(k=>`<button class="chip" data-d="${k}">${k}</button>`).join("")}</div>`);
+document.querySelectorAll("[data-d]").forEach(d=>d.onclick=()=>{S.reg=r;S.dis=d.dataset.d;close();S.tab="home";render()})})}
+setTimeout(()=>{$("#splash").style.opacity=0;setTimeout(()=>$("#splash").remove(),500);$("#app").style.display="flex";nav();onboard()},2200);
+</script></body></html>
